@@ -380,6 +380,28 @@
       font-size: 20px;
       animation: confettiFall 2s ease-in forwards;
     }
+
+    /* Keep card big & effortless to read even if Desktop Site mode is toggled on */
+    @media (min-width: 760px) {
+      .card {
+        width: min(82vw, 560px);
+        padding: 46px 38px 42px;
+        border-radius: 34px;
+      }
+      .title-main { font-size: 40px; }
+      .title-upper { font-size: 36px; }
+      .title-sm { font-size: 31px; }
+      .quip, .vibe-sub-row p, .ps-line, .fee-note, .cal-hint { font-size: 19px; }
+      .btn-yes { min-height: 62px; padding: 16px 38px; font-size: 21px; }
+      .btn-no { min-height: 58px; padding: 15px 32px; font-size: 20px; }
+      .field label, .field input, .field select { font-size: 20px; min-height: 60px; }
+      .vibe-tile { min-height: 112px; font-size: 19px; }
+      .vibe-tile .emoji { font-size: 38px; }
+      .fee-name { font-size: 22px; }
+      .fee-price { font-size: 28px; }
+      .receipt-when { font-size: 22px; }
+      .receipt-vibe { font-size: 19px; }
+    }
   </style>
 </head>
 <body>

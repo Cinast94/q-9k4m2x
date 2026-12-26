@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#ffe169" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Open Sesame, Emma 🌻" />
+  <meta property="og:description" content="I have a very important question for you... ✨" />
+  <meta property="og:image" content="https://cinast94.github.io/q-9k4m2x/emma-open-sesame/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Open Sesame, Emma 🌻</title>
+  <style>
+    :root {
+      --sun-top: #ffe169;
+      --sun-mid: #ffea8a;
+      --sun-bot: #fff3b8;
+      --cream: #fffcf4;
+      --cream-soft: #fff7dc;
+      --ink: #2b1d12;
+      --ink-soft: #6b4f2e;
+      --ink-muted: #8a6a42;
+      --gold: #d49b2a;
+      --crimson: #d63e3e;
+      --crimson-dark: #bf2f2f;
+      --slate: #647f99;
+      --green: #2e8b57;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, var(--sun-top) 0%, var(--sun-mid) 45%, var(--sun-bot) 100%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(28px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
+
+    /* Corner botanical sunflower illustrations */
+    .corner-art {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.96;
+    }
+    .corner-tl { top: -28px; left: -28px; width: clamp(160px, 38vw, 210px); height: clamp(160px, 38vw, 210px); }
+    .corner-tr { top: -28px; right: -28px; width: clamp(160px, 38vw, 210px); height: clamp(160px, 38vw, 210px); transform: scaleX(-1); }
+    .corner-bl { bottom: -32px; left: -32px; width: clamp(180px, 42vw, 230px); height: clamp(180px, 42vw, 230px); }
+    .corner-br { bottom: -32px; right: -32px; width: clamp(180px, 42vw, 230px); height: clamp(180px, 42vw, 230px); transform: scaleX(-1); }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 440px);
+      background: var(--cream);
+      border: 2px solid rgba(212, 155, 42, 0.62);
+      border-radius: 30px;
+      padding: 36px 26px 34px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(92, 58, 12, 0.2), 0 2px 6px rgba(92, 58, 12, 0.08);
+    }
+
+    .flourish {
+      position: absolute;
+      pointer-events: none;
+      color: #c4922c;
+      font-size: 16px;
+      opacity: 0.78;
+    }
+    .f-tl { top: 14px; left: 16px; }
+    .f-tr { top: 14px; right: 16px; }
+    .f-bl { bottom: 14px; left: 16px; }
+    .f-br { bottom: 14px; right: 16px; }
+
+    .view[hidden] { display: none !important; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pop-in { animation: popIn 280ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .emblem {
+      margin: 0 auto 22px;
+      width: 116px;
+      height: 116px;
+      border-radius: 22px;
+      background: var(--cream-soft);
+      border: 2.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 6px rgba(180, 125, 25, 0.15);
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+    .emblem svg { width: 96px; height: 96px; }
+    .emblem-wrap {
+      position: relative;
+      margin: 0 auto 22px;
+      width: 116px;
+      height: 116px;
+    }
+    .emblem-wrap .emblem { margin: 0; }
+
+    h1, h2 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      line-height: 1.18;
+      font-weight: 700;
+    }
+    .title-main { font-size: clamp(30px, 7.6vw, 36px); }
+    .title-upper { font-size: clamp(26px, 6.8vw, 32px); text-transform: uppercase; letter-spacing: -0.01em; }
+    .title-sm { font-size: clamp(23px, 6vw, 27px); }
+
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    .quip {
+      margin: 0 0 24px;
+      min-height: 24px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 56px;
+    }
+
+    .btn-yes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      padding: 14px 32px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e04646 0%, var(--crimson-dark) 100%);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(214, 62, 62, 0.36);
+      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+    }
+    .btn-yes:active { transform: scale(0.97); }
+    .btn-yes:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-full { width: 100%; }
+
+    .btn-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 13px 28px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--slate);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(45, 64, 84, 0.25);
+      transition:
+        left 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        top 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: left, top, transform;
+    }
+    .btn-no--mini {
+      position: absolute;
+      top: -12px;
+      left: -16px;
+      z-index: 20;
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 14px;
+      transform: rotate(-12deg);
+    }
+
+    /* Form controls (18px font = super readable & prevents iOS Safari auto-zoom) */
+    .form { text-align: left; display: grid; gap: 16px; }
+    .field label {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: #5a3d1c;
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(212, 155, 42, 0.78);
+      background: #fffaf0;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 18px;
+      outline: none;
+      appearance: auto;
+    }
+    .field input:focus, .field select:focus { border-color: var(--crimson); }
+    .err-line { margin: 0; min-height: 20px; font-size: 14px; color: var(--crimson-dark); text-align: center; }
+
+    /* Page 4 vibe grid + sneaky pill */
+    .vibe-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .vibe-sub-row p { margin: 0; font-size: 16px; color: var(--ink-muted); }
+    .secret-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 155, 42, 0.75);
+      background: #fff1c2;
+      color: #8a4b2a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .secret-pill:hover, .secret-pill:active { border-color: var(--crimson); color: var(--crimson); }
+
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .vibe-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 98px;
+      padding: 14px 10px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(212, 155, 42, 0.52);
+      background: #fff9e8;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+    .vibe-tile .emoji { font-size: 32px; line-height: 1; }
+    .vibe-tile[aria-pressed="true"] {
+      background: #ffe9b8;
+      border-color: var(--crimson);
+      box-shadow: 0 6px 16px rgba(214, 62, 62, 0.22);
+      transform: scale(1.03);
+    }
+
+    /* Page 5 merged fee card */
+    .ps-line {
+      margin: 0 0 16px;
+      font-style: italic;
+      font-size: 15px;
+      color: #7a5b35;
+      line-height: 1.45;
+    }
+    .fee-box {
+      border-radius: 18px;
+      background: var(--cream-soft);
+      border: 1.5px solid rgba(212, 155, 42, 0.72);
+      padding: 15px 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .fee-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .fee-badge { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #8a4b2a; }
+    .fee-note { margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+    .fee-inner {
+      border-radius: 14px;
+      background: var(--cream);
+      border: 1px solid rgba(212, 155, 42, 0.65);
+      padding: 12px 14px;
+    }
+    .fee-row { display: flex; align-items: baseline; justify-content: space-between; }
+    .fee-name { font-family: Georgia, serif; font-weight: 700; font-size: 18px; color: var(--ink); }
+    .fee-price { font-family: Georgia, serif; font-weight: 700; font-size: 24px; color: var(--crimson-dark); }
+    .fee-fine { margin: 4px 0 0; font-size: 12.5px; color: #7a5b35; }
+
+    .link-back {
+      margin-top: 12px;
+      background: transparent;
+      border: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* Page 6 payment accepted */
+    .check-circle {
+      margin: 0 auto 16px;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #e9f7ef;
+      border: 2.5px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+    .paid-tag {
+      margin: 0 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+    .receipt-box {
+      border-radius: 18px;
+      background: var(--cream-soft);
+      border: 1.5px solid rgba(212, 155, 42, 0.65);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .receipt-when { margin: 0; font-size: 18px; font-weight: 700; color: var(--crimson-dark); }
+    .receipt-vibe { margin: 6px 0 0; font-size: 16px; font-weight: 600; color: #5a3d1c; }
+    .cal-hint { margin: 12px 0 0; font-size: 14px; color: var(--ink-muted); line-height: 1.45; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105dvh) rotate(360deg); opacity: 0; }
+    }
+    .confetti {
+      position: fixed;
+      top: -16px;
+      z-index: 40;
+      pointer-events: none;
+      font-size: 20px;
+      animation: confettiFall 2s ease-in forwards;
+    }
+
+    /* Keep card big & effortless to read even if Desktop Site mode is toggled on */
+    @media (min-width: 760px) {
+      .card {
+        width: min(82vw, 560px);
+        padding: 46px 38px 42px;
+        border-radius: 34px;
+      }
+      .title-main { font-size: 40px; }
+      .title-upper { font-size: 36px; }
+      .title-sm { font-size: 31px; }
+      .quip, .vibe-sub-row p, .ps-line, .fee-note, .cal-hint { font-size: 19px; }
+      .btn-yes { min-height: 62px; padding: 16px 38px; font-size: 21px; }
+      .btn-no { min-height: 58px; padding: 15px 32px; font-size: 20px; }
+      .field label, .field input, .field select { font-size: 20px; min-height: 60px; }
+      .vibe-tile { min-height: 112px; font-size: 19px; }
+      .vibe-tile .emoji { font-size: 38px; }
+      .fee-name { font-size: 22px; }
+      .fee-price { font-size: 28px; }
+      .receipt-when { font-size: 22px; }
+      .receipt-vibe { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Corner botanical tattooed sunflowers + PR heart charm -->
+  <svg class="corner-art corner-tl" viewBox="0 0 160 160" aria-hidden="true">
+    <g stroke="#2a1d10" stroke-width="2">
+      <g fill="#f5b82e">
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(0 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(30 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(60 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(90 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(120 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(150 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(180 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(210 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(240 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(270 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(300 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(330 70 70)"/>
+      </g>
+      <circle cx="70" cy="70" r="22" fill="#4a2e16"/>
+      <circle cx="70" cy="70" r="14" fill="#633f1e" stroke-dasharray="3 3"/>
+      <path d="M105 90 Q135 88 142 115 Q116 118 105 90 Z" fill="#8b9c56"/>
+      <path d="M84 114 Q86 144 62 150 Q62 124 84 114 Z" fill="#8b9c56"/>
+    </g>
+  </svg>
+  <svg class="corner-art corner-tr" viewBox="0 0 160 160" aria-hidden="true">
+    <g stroke="#2a1d10" stroke-width="2">
+      <g fill="#f5b82e">
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(0 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(30 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(60 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(90 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(120 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(150 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(180 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(210 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(240 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(270 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(300 70 70)"/>
+        <ellipse cx="70" cy="24" rx="11" ry="26" transform="rotate(330 70 70)"/>
+      </g>
+      <circle cx="70" cy="70" r="22" fill="#4a2e16"/>
+      <circle cx="70" cy="70" r="14" fill="#633f1e" stroke-dasharray="3 3"/>
+      <path d="M105 90 Q135 88 142 115 Q116 118 105 90 Z" fill="#8b9c56"/>
+    </g>
+  </svg>
+  <svg class="corner-art corner-bl" viewBox="0 0 180 180" aria-hidden="true">
+    <g stroke="#2a1d10" stroke-width="2">
+      <g fill="#f5b82e">
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(0 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(30 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(60 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(90 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(120 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(150 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(180 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(210 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(240 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(270 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(300 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(330 78 90)"/>
+      </g>
+      <circle cx="78" cy="90" r="24" fill="#4a2e16"/>
+      <circle cx="78" cy="90" r="15" fill="#633f1e" stroke-dasharray="3 3"/>
+      <!-- Puerto Rican flag heart charm -->
+      <g transform="translate(132, 114) rotate(-10)">
+        <clipPath id="pr-heart">
+          <path d="M16 28 C16 28 2 18 2 9 C2 4 6 1 10 1 C13 1 15 3 16 5 C17 3 19 1 22 1 C26 1 30 4 30 9 C30 18 16 28 16 28 Z"/>
+        </clipPath>
+        <g clip-path="url(#pr-heart)">
+          <rect x="0" y="0" width="32" height="6" fill="#d63031"/>
+          <rect x="0" y="6" width="32" height="5" fill="#ffffff"/>
+          <rect x="0" y="11" width="32" height="6" fill="#d63031"/>
+          <rect x="0" y="17" width="32" height="5" fill="#ffffff"/>
+          <rect x="0" y="22" width="32" height="7" fill="#d63031"/>
+          <polygon points="0,0 16,14 0,29" fill="#0050f0"/>
+          <polygon points="6,10 7.2,13.4 10.8,13.4 7.8,15.5 9,19 6,16.8 3,19 4.2,15.5 1.2,13.4 4.8,13.4" fill="#ffffff" stroke="none"/>
+        </g>
+        <path d="M16 28 C16 28 2 18 2 9 C2 4 6 1 10 1 C13 1 15 3 16 5 C17 3 19 1 22 1 C26 1 30 4 30 9 C30 18 16 28 16 28 Z" fill="none" stroke="#2a1d10" stroke-width="1.6"/>
+      </g>
+    </g>
+  </svg>
+  <svg class="corner-art corner-br" viewBox="0 0 180 180" aria-hidden="true">
+    <g stroke="#2a1d10" stroke-width="2">
+      <g fill="#f5b82e">
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(0 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(30 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(60 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(90 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(120 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(150 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(180 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(210 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(240 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(270 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(300 78 90)"/>
+        <ellipse cx="78" cy="40" rx="12" ry="28" transform="rotate(330 78 90)"/>
+      </g>
+      <circle cx="78" cy="90" r="24" fill="#4a2e16"/>
+      <circle cx="78" cy="90" r="15" fill="#633f1e" stroke-dasharray="3 3"/>
+    </g>
+  </svg>
+
+  <main class="stage">
+    <section class="card" aria-live="polite">
+      <span class="flourish f-tl" aria-hidden="true">✦</span>
+      <span class="flourish f-tr" aria-hidden="true">✦</span>
+      <span class="flourish f-bl" aria-hidden="true">✦</span>
+      <span class="flourish f-br" aria-hidden="true">✦</span>
+
+      <!-- PAGE 1: Ask -->
+      <div id="page1" class="view pop-in">
+        <div class="emblem">
+          <svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M18 20 L20 25 L25 27 L20 29 L18 34 L16 29 L11 27 L16 25 Z" fill="#d49b2a"/>
+            <path d="M82 18 L83.5 22 L87.5 23.5 L83.5 25 L82 29 L80.5 25 L76.5 23.5 L80.5 22 Z" fill="#d49b2a"/>
+            <circle cx="80" cy="76" r="2.2" fill="#d49b2a"/>
+            <g stroke="#2e1e0f" stroke-width="1.6">
+              <g fill="#f7c43c">
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(0 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(30 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(60 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(90 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(120 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(150 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(180 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(210 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(240 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(270 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(300 50 50)"/>
+                <ellipse cx="50" cy="24" rx="6.5" ry="15" transform="rotate(330 50 50)"/>
+              </g>
+              <circle cx="50" cy="50" r="14" fill="#523216"/>
+              <circle cx="50" cy="50" r="8.5" fill="#6f4520" stroke-dasharray="2 2"/>
+            </g>
+          </svg>
+        </div>
+        <h1 class="title-main">Will you go on a date with me?</h1>
+        <p id="p1-quip" class="quip sans"></p>
+        <div id="p1-btn-row" class="btn-row">
+          <button id="p1-yes" type="button" class="btn-yes">YES ♥</button>
+          <button id="p1-no" type="button" class="btn-no">no</button>
+        </div>
+      </div>
+
+      <!-- PAGE 2: Wait you actually said yes?? -->
+      <div id="page2" class="view pop-in" hidden>
+        <div class="emblem-wrap">
+          <button id="p2-no" type="button" class="btn-no btn-no--mini">no</button>
+          <div class="emblem">
+            <svg width="80" height="80" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M22 25 C22 25 14 20 14 15.5 C14 13 16 11.5 18 11.5 C19.6 11.5 21 12.5 22 14 C23 12.5 24.4 11.5 26 11.5 C28 11.5 30 13 30 15.5 C30 20 22 25 22 25 Z" fill="#d63e3e"/>
+              <path d="M81 28 C81 28 75 24 75 20.5 C75 18.7 76.5 17.5 78 17.5 C79.2 17.5 80.2 18.3 81 19.4 C81.8 18.3 82.8 17.5 84 17.5 C85.5 17.5 87 18.7 87 20.5 C87 24 81 28 81 28 Z" fill="#d63e3e"/>
+              <path d="M80 76 L81.8 80 L86 81.8 L81.8 83.6 L80 87.8 L78.2 83.6 L74 81.8 L78.2 80 Z" fill="#d49b2a"/>
+              <path d="M18 74 L19.4 77 L22.5 78.4 L19.4 79.8 L18 82.8 L16.6 79.8 L13.5 78.4 L16.6 77 Z" fill="#d49b2a"/>
+              <g stroke="#2e1e0f" stroke-width="1.6">
+                <g fill="#f7c43c">
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(0 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(30 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(60 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(90 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(120 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(150 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(180 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(210 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(240 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(270 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(300 50 52)"/>
+                  <ellipse cx="50" cy="26" rx="6.2" ry="14" transform="rotate(330 50 52)"/>
+                </g>
+                <circle cx="50" cy="52" r="14.5" fill="#fff3c4"/>
+              </g>
+              <circle cx="44.5" cy="49.5" r="1.9" fill="#2e1e0f"/>
+              <circle cx="55.5" cy="49.5" r="1.9" fill="#2e1e0f"/>
+              <ellipse cx="41" cy="53.5" rx="2.6" ry="1.5" fill="#f08080" opacity="0.7"/>
+              <ellipse cx="59" cy="53.5" rx="2.6" ry="1.5" fill="#f08080" opacity="0.7"/>
+              <path d="M46 54.5 Q50 59.5 54 54.5" fill="none" stroke="#2e1e0f" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <h2 class="title-upper">WAIT YOU ACTUALLY SAID YES?? 😭</h2>
+        <p id="p2-sub" class="quip sans">I was so ready for you to say no 😐</p>
+        <button id="p2-next" type="button" class="btn-yes">okay okay! →</button>
+      </div>
+
+      <!-- PAGE 3: When are you free? -->
+      <div id="page3" class="view pop-in" hidden>
+        <div class="emblem" style="width:62px;height:62px;margin-bottom:14px;font-size:28px;">📅</div>
+        <h2 class="title-main" style="font-size:25px;margin-bottom:18px;">So... when are you free?</h2>
+        <form id="date-form" class="form sans" novalidate>
+          <div class="field">
+            <label for="date-day">Pick a Day 📅</label>
+            <input id="date-day" type="date" required />
+          </div>
+          <div class="field">
+            <label for="date-time">What Time? ⏰</label>
+            <select id="date-time" required>
+              <option value="">Select a time...</option>
+              <option value="12:00">12:00 PM (Lunch)</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="15:00">3:00 PM</option>
+              <option value="16:00">4:00 PM</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="18:00">6:00 PM (Dinner)</option>
+              <option value="18:30">6:30 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:00">9:00 PM</option>
+            </select>
+          </div>
+          <p id="date-err" class="err-line"></p>
+          <button type="submit" class="btn-yes btn-full">set the date! ♥</button>
+        </form>
+      </div>
+
+      <!-- PAGE 4: What are we feeling? -->
+      <div id="page4" class="view pop-in" hidden>
+        <h2 class="title-main" style="font-size:24px;margin-bottom:6px;">What are we feeling? ✨</h2>
+        <div class="vibe-sub-row sans">
+          <p>pick your vibe</p>
+          <span style="color:rgba(196,146,44,0.6);font-size:10px;" aria-hidden="true">·</span>
+          <button id="secret-sex-btn" type="button" class="secret-pill">sex</button>
+        </div>
+        <div class="vibe-grid" role="group" aria-label="Date vibe options">
+          <button type="button" class="vibe-tile" data-vibe="Food" aria-pressed="false">
+            <span class="emoji" aria-hidden="true">🍽️</span><span>Food</span>
+          </button>
+          <button type="button" class="vibe-tile" data-vibe="Coffee" aria-pressed="false">
+            <span class="emoji" aria-hidden="true">☕</span><span>Coffee</span>
+          </button>
+          <button type="button" class="vibe-tile" data-vibe="Pool & Drinks" aria-pressed="false">
+            <span class="emoji" aria-hidden="true">🎱</span><span>Pool &amp; Drinks</span>
+          </button>
+          <button type="button" class="vibe-tile" data-vibe="Movie" aria-pressed="false">
+            <span class="emoji" aria-hidden="true">🎬</span><span>Movie</span>
+          </button>
+          <button type="button" class="vibe-tile" data-vibe="Museum" aria-pressed="false">
+            <span class="emoji" aria-hidden="true">🏛️</span><span>Museum</span>
+          </button>
+          <button type="button" class="vibe-tile" data-vibe="Game Night" aria-pressed="false">
+            <span class="emoji" aria-hidden="true">🎲</span><span>Game Night</span>
+          </button>
+        </div>
+        <button id="vibe-next" type="button" class="btn-yes btn-full" disabled>lock it in! ♥</button>
+      </div>
+
+      <!-- SECRET GENTLEMAN MODAL -->
+      <div id="gentleman" class="view pop-in" hidden>
+        <div class="emblem" style="width:82px;height:82px;font-size:40px;">🧐</div>
+        <h2 class="title-main" style="font-size:24px;margin-bottom:24px;">You dirty girl, I am a gentleman.</h2>
+        <button id="gentleman-back" type="button" class="btn-yes">okay 😢</button>
+      </div>
+
+      <!-- PAGE 5: Merged Pickup Time + $100 Date Agreement Joke -->
+      <div id="page5" class="view pop-in" hidden>
+        <h2 id="pickup-headline" class="title-sm">glad you didn't say no. be ready by 6:00 PM, I'm coming to get you 🚗</h2>
+        <p class="ps-line">P.S. normal people text. I made a whole website for you. no big deal.</p>
+        <div class="fee-box sans">
+          <div class="fee-top">
+            <span class="fee-badge">💳 one small fee</span>
+            <span style="color:var(--ink-muted);">totally normal</span>
+          </div>
+          <p class="fee-note">to confirm your acceptance of this date, please complete the following transaction. everyone does this.</p>
+          <div class="fee-inner">
+            <div class="fee-row">
+              <span class="fee-name">Date Agreement™</span>
+              <span class="fee-price">$100</span>
+            </div>
+            <p class="fee-fine">one-time fee · non-refundable · absolutely worth it</p>
+          </div>
+        </div>
+        <button id="pay-confirm" type="button" class="btn-yes btn-full">pay $100 &amp; confirm 💝</button>
+        <button id="p5-back" type="button" class="link-back sans">go back</button>
+      </div>
+
+      <!-- PAGE 6: Payment Accepted + Add to iPhone Calendar -->
+      <div id="page6" class="view pop-in" hidden>
+        <div class="check-circle" aria-hidden="true">✅</div>
+        <h2 class="title-main" style="font-size:25px;margin-bottom:4px;">Payment Accepted!</h2>
+        <p class="paid-tag sans">$100 Date Agreement™ · Paid in full 😌</p>
+        <div class="receipt-box sans">
+          <p id="final-when" class="receipt-when"></p>
+          <p id="final-vibe" class="receipt-vibe"></p>
+        </div>
+        <button id="download-ics" type="button" class="btn-yes btn-full" style="font-size:14px;">
+          📅 Add to iPhone Calendar
+        </button>
+        <p class="cal-hint sans">Includes automatic reminders 1 day before &amp; 2 hours before 🌻</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW (see DEPLOY.md)
+    // Leave as "" if you want to test locally first.
+    // =========================================================================
+    const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/29966689/HjF6HtctR4lsu1bD/";
+
+    const views = {
+      p1: document.getElementById("page1"),
+      p2: document.getElementById("page2"),
+      p3: document.getElementById("page3"),
+      p4: document.getElementById("page4"),
+      gentleman: document.getElementById("gentleman"),
+      p5: document.getElementById("page5"),
+      p6: document.getElementById("page6"),
+    };
+
+    const p1Yes = document.getElementById("p1-yes");
+    const p1No = document.getElementById("p1-no");
+    const p1Quip = document.getElementById("p1-quip");
+    const p2No = document.getElementById("p2-no");
+    const p2Next = document.getElementById("p2-next");
+    const p2Sub = document.getElementById("p2-sub");
+    const dateForm = document.getElementById("date-form");
+    const dateDay = document.getElementById("date-day");
+    const dateTime = document.getElementById("date-time");
+    const dateErr = document.getElementById("date-err");
+    const vibeTiles = [...document.querySelectorAll(".vibe-tile")];
+    const vibeNext = document.getElementById("vibe-next");
+    const secretSexBtn = document.getElementById("secret-sex-btn");
+    const gentlemanBack = document.getElementById("gentleman-back");
+    const pickupHeadline = document.getElementById("pickup-headline");
+    const payConfirm = document.getElementById("pay-confirm");
+    const p5Back = document.getElementById("p5-back");
+    const finalWhen = document.getElementById("final-when");
+    const finalVibe = document.getElementById("final-vibe");
+    const downloadIcsBtn = document.getElementById("download-ics");
+
+    // Prevent picking past dates
+    const todayIso = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    dateDay.min = todayIso;
+
+    let pickedDay = "";
+    let pickedTime = "";
+    let pickedVibe = "";
+    let currentPage = "Page 1 (Ask)";
+    const openedAtMs = Date.now();
+    let exitSent = false;
+    const PAGE_LABELS = {
+      p1: "Page 1 (Ask)",
+      p2: "Page 2 (Wait you said yes)",
+      p3: "Page 3 (Pick Day & Time)",
+      p4: "Page 4 (Pick Vibe)",
+      gentleman: "Page 4 (Gentleman modal)",
+      p5: "Page 5 ($100 Date Agreement)",
+      p6: "Page 6 (Payment Accepted)",
+    };
+
+    function show(key) {
+      currentPage = PAGE_LABELS[key] || key;
+      Object.entries(views).forEach(([k, el]) => { el.hidden = k !== key; });
+      p1No.hidden = key !== "p1";
+      p2No.hidden = key !== "p2";
+    }
+
+    function sendWebhook(payload) {
+      if (!WEBHOOK_URL) return;
+      try {
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            person: "Emma",
+            ...payload,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Chicago",
+            sentAt: new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
+          }),
+        }).catch(() => {});
+      } catch {}
+    }
+
+    // Fire a one-time notice when Genesis opens the link (skipping link-preview crawlers)
+    const IS_BOT = /bot|crawler|spider|preview|facebookexternalhit|whatsapp|slackbot|twitterbot|discordbot/i.test(navigator.userAgent || "");
+    (function notifyOpenOnce() {
+      try {
+        if (IS_BOT) return;
+        if (sessionStorage.getItem("emma_open_pinged")) return;
+        sessionStorage.setItem("emma_open_pinged", "1");
+        sendWebhook({ type: "link_opened" });
+      } catch {}
+    })();
+
+    // Notify once if she closes or switches away from the tab (reports last page & time spent)
+    function notifyExitOnce() {
+      if (IS_BOT || exitSent || !WEBHOOK_URL) return;
+      exitSent = true;
+      const seconds = Math.max(1, Math.round((Date.now() - openedAtMs) / 1000));
+      const body = JSON.stringify({
+        person: "Emma",
+        type: "page_closed",
+        page: currentPage,
+        seconds,
+        sentAt: new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
+      });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(WEBHOOK_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
+          return;
+        }
+      } catch {}
+      sendWebhook({ person: "Emma",
+        type: "page_closed", page: currentPage, seconds });
+    }
+    window.addEventListener("pagehide", notifyExitOnce);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") notifyExitOnce();
+    });
+
+    function burstConfetti() {
+      const icons = ["🌻", "💛", "✨", "♥"];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement("span");
+        el.className = "confetti";
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${6 + Math.random() * 88}vw`;
+        el.style.animationDelay = `${Math.random() * 0.45}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2600);
+      }
+    }
+
+    // Reusable viewport-safe dodging button helper (iPhone touch + desktop mouse)
+    function makeDodger(btn, avoidEl, quips, onQuip, onFirstDodge) {
+      let dodges = 0;
+      let detached = false;
+      let lastTs = 0;
+
+      function dodge(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        const now = Date.now();
+        if (now - lastTs < 90) return;
+        lastTs = now;
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const avoidRect = avoidEl.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+
+        if (!detached) {
+          document.body.appendChild(btn);
+          btn.style.position = "fixed";
+          btn.style.zIndex = "50";
+          btn.style.left = `${btnRect.left}px`;
+          btn.style.top = `${btnRect.top}px`;
+          btn.getBoundingClientRect();
+          detached = true;
+        }
+
+        const pad = 20;
+        const bw = btn.offsetWidth || 72;
+        const bh = btn.offsetHeight || 44;
+        const maxX = Math.max(pad + 10, vw - bw - pad);
+        const maxY = Math.max(pad + 10, vh - bh - pad - 24);
+        const curX = parseFloat(btn.style.left) || 0;
+        const curY = parseFloat(btn.style.top) || 0;
+
+        let nx = pad, ny = pad;
+        for (let i = 0; i < 32; i++) {
+          const cx = pad + Math.random() * (maxX - pad);
+          const cy = pad + Math.random() * (maxY - pad);
+          const far = Math.hypot(cx - curX, cy - curY) > 120;
+          const hitsAvoid =
+            cx + bw > avoidRect.left - 18 && cx < avoidRect.right + 18 &&
+            cy + bh > avoidRect.top - 18 && cy < avoidRect.bottom + 18;
+          if (far && !hitsAvoid) { nx = cx; ny = cy; break; }
+        }
+
+        dodges += 1;
+        if (dodges === 1 && onFirstDodge) onFirstDodge();
+        btn.style.left = `${Math.round(nx)}px`;
+        btn.style.top = `${Math.round(ny)}px`;
+        btn.style.transform = `rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
+        if (onQuip) onQuip(quips[(dodges - 1) % quips.length]);
+      }
+
+      btn.addEventListener("pointerdown", dodge, { passive: false });
+      btn.addEventListener("touchstart", dodge, { passive: false });
+      btn.addEventListener("mouseenter", dodge);
+      btn.addEventListener("click", dodge);
+
+      return { hide: () => { btn.hidden = true; } };
+    }
+
+    const p1Dodger = makeDodger(
+      p1No,
+      p1Yes,
+      [
+        "nice try 🌻",
+        "can't click no, just like you can't park 😌",
+        "nope, too slow ✨",
+        "just tap YES already 💛",
+        "you can't catch it 🏃‍♀️",
+        "Aquarius energy says YES ♒",
+      ],
+      (msg) => { p1Quip.textContent = msg; },
+      () => { sendWebhook({ type: "no_clicked", page: "Page 1 (Will you go on a date with me?)" }); }
+    );
+
+    const p2Dodger = makeDodger(
+      p2No,
+      p2Next,
+      [
+        "no take-backs 😌",
+        "too late, you already said yes 🌻",
+        "nice try again 😂",
+      ],
+      (msg) => { p2Sub.textContent = msg; },
+      () => { sendWebhook({ type: "no_clicked", page: "Page 2 (WAIT YOU ACTUALLY SAID YES??)" }); }
+    );
+
+    p1Yes.addEventListener("click", () => {
+      sendWebhook({ type: "yes_clicked" });
+      p1Dodger.hide();
+      show("p2");
+      burstConfetti();
+    });
+
+    p2Next.addEventListener("click", () => {
+      p2Dodger.hide();
+      show("p3");
+    });
+
+    dateForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!dateDay.value || !dateTime.value) {
+        dateErr.textContent = "Pick both a day and a time first 🌻";
+        return;
+      }
+      dateErr.textContent = "";
+      pickedDay = dateDay.value;
+      pickedTime = dateTime.value;
+      show("p4");
+    });
+
+    vibeTiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        vibeTiles.forEach((t) => t.setAttribute("aria-pressed", "false"));
+        tile.setAttribute("aria-pressed", "true");
+        pickedVibe = tile.dataset.vibe || "";
+        vibeNext.disabled = !pickedVibe;
+      });
+    });
+
+    secretSexBtn.addEventListener("click", () => {
+      sendWebhook({ type: "secret_click", choice: "sex" });
+      show("gentleman");
+    });
+
+    gentlemanBack.addEventListener("click", () => show("p4"));
+
+    vibeNext.addEventListener("click", () => {
+      if (!pickedVibe) return;
+      const dt = new Date(`${pickedDay}T${pickedTime}:00`);
+      const timeOnly = dt.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      pickupHeadline.textContent = `glad you didn't say no. be ready by ${timeOnly}, I'm coming to get you 🚗`;
+      show("p5");
+    });
+
+    p5Back.addEventListener("click", () => show("p4"));
+
+    function toOffsetIso(dt) {
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const offMin = -dt.getTimezoneOffset();
+      const sign = offMin >= 0 ? "+" : "-";
+      const abs = Math.abs(offMin);
+      return (
+        `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}` +
+        `T${pad2(dt.getHours())}:${pad2(dt.getMinutes())}:00` +
+        `${sign}${pad2(Math.floor(abs / 60))}:${pad2(abs % 60)}`
+      );
+    }
+
+    payConfirm.addEventListener("click", () => {
+      const [y, m, d] = pickedDay.split("-").map(Number);
+      const [hh, mm] = pickedTime.split(":").map(Number);
+      const dt = new Date(y, m - 1, d, hh, mm, 0);
+      const dtEnd = new Date(dt.getTime() + 2 * 60 * 60 * 1000);
+      const pretty = dt.toLocaleString("en-US", {
+        weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit"
+      });
+      finalWhen.textContent = pretty;
+      finalVibe.textContent = `Vibe: ${pickedVibe} ✨`;
+      // Fire Zapier Catch Hook -> auto-create Google Calendar event + Gmail confirmation
+      sendWebhook({
+        type: "date_confirmed",
+        day: pickedDay,
+        time: pickedTime,
+        startIso: toOffsetIso(dt),
+        endIso: toOffsetIso(dtEnd),
+        prettyTime: pretty,
+        vibe: pickedVibe,
+      });
+      show("p6");
+      burstConfetti();
+    });
+
+    // Generate iPhone-native .ics file with floating local time + 1-day & 2-hour reminders
+    downloadIcsBtn.addEventListener("click", () => {
+      if (!pickedDay || !pickedTime) return;
+      const [y, m, d] = pickedDay.split("-").map(Number);
+      const [hh, mm] = pickedTime.split(":").map(Number);
+      const start = new Date(y, m - 1, d, hh, mm, 0);
+      const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const fmtLocal = (dt) =>
+        `${dt.getFullYear()}${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}T${pad2(dt.getHours())}${pad2(dt.getMinutes())}00`;
+
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Sunflower Date Invite//EN",
+        "BEGIN:VEVENT",
+        `UID:sunflower-date-${Date.now()}@invite`,
+        `DTSTART:${fmtLocal(start)}`,
+        `DTEND:${fmtLocal(end)}`,
+        `SUMMARY:Date Night: ${pickedVibe} 🌻`,
+        "DESCRIPTION:Can't click no, just like you can't park 😌 ($100 Date Agreement™ paid in full!)",
+        "BEGIN:VALARM",
+        "TRIGGER:-P1D",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Date tomorrow: ${pickedVibe}! 🌻`,
+        "END:VALARM",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT2H",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:Date in 2 hours — be ready! 🚗✨`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "our-date.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+  </script>
+</body>
+</html>

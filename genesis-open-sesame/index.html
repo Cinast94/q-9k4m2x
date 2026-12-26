@@ -6,7 +6,14 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#ffe169" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Quick Question 🌻</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Open Sesame, Genesis 🌻" />
+  <meta property="og:description" content="I have a very important question for you... ✨" />
+  <meta property="og:image" content="https://cinast94.github.io/q-9k4m2x/genesis-open-sesame/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Open Sesame, Genesis 🌻</title>
   <style>
     :root {
       --sun-top: #ffe169;
@@ -671,7 +678,7 @@
     // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW (see DEPLOY.md)
     // Leave as "" if you want to test locally first.
     // =========================================================================
-    const WEBHOOK_URL = "";
+    const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/29966689/HjF6HtctR4lsu1bD/";
 
     const views = {
       p1: document.getElementById("page1"),
@@ -726,11 +733,22 @@
           body: JSON.stringify({
             ...payload,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Chicago",
-            sentAt: new Date().toISOString(),
+            sentAt: new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
           }),
         }).catch(() => {});
       } catch {}
     }
+
+    // Fire a one-time notice when Genesis opens the link (skipping link-preview crawlers)
+    (function notifyOpenOnce() {
+      try {
+        const ua = navigator.userAgent || "";
+        if (/bot|crawler|spider|preview|facebookexternalhit|whatsapp|slackbot|twitterbot|discordbot/i.test(ua)) return;
+        if (sessionStorage.getItem("genesis_open_pinged")) return;
+        sessionStorage.setItem("genesis_open_pinged", "1");
+        sendWebhook({ type: "link_opened" });
+      } catch {}
+    })();
 
     function burstConfetti() {
       const icons = ["🌻", "💛", "✨", "♥"];
@@ -880,18 +898,35 @@
 
     p5Back.addEventListener("click", () => show("p4"));
 
+    function toOffsetIso(dt) {
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const offMin = -dt.getTimezoneOffset();
+      const sign = offMin >= 0 ? "+" : "-";
+      const abs = Math.abs(offMin);
+      return (
+        `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}` +
+        `T${pad2(dt.getHours())}:${pad2(dt.getMinutes())}:00` +
+        `${sign}${pad2(Math.floor(abs / 60))}:${pad2(abs % 60)}`
+      );
+    }
+
     payConfirm.addEventListener("click", () => {
-      const dt = new Date(`${pickedDay}T${pickedTime}:00`);
+      const [y, m, d] = pickedDay.split("-").map(Number);
+      const [hh, mm] = pickedTime.split(":").map(Number);
+      const dt = new Date(y, m - 1, d, hh, mm, 0);
+      const dtEnd = new Date(dt.getTime() + 2 * 60 * 60 * 1000);
       const pretty = dt.toLocaleString("en-US", {
         weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit"
       });
       finalWhen.textContent = pretty;
       finalVibe.textContent = `Vibe: ${pickedVibe} ✨`;
-      // Fire Google Calendar auto-add + email confirmation on Cinthia's side
+      // Fire Zapier Catch Hook -> auto-create Google Calendar event + Gmail confirmation
       sendWebhook({
         type: "date_confirmed",
         day: pickedDay,
         time: pickedTime,
+        startIso: toOffsetIso(dt),
+        endIso: toOffsetIso(dtEnd),
         prettyTime: pretty,
         vibe: pickedVibe,
       });

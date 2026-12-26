@@ -724,6 +724,8 @@
 
     function show(key) {
       Object.entries(views).forEach(([k, el]) => { el.hidden = k !== key; });
+      p1No.hidden = key !== "p1";
+      p2No.hidden = key !== "p2";
     }
 
     function sendWebhook(payload) {
@@ -767,7 +769,7 @@
     }
 
     // Reusable viewport-safe dodging button helper (iPhone touch + desktop mouse)
-    function makeDodger(btn, avoidEl, quips, onQuip) {
+    function makeDodger(btn, avoidEl, quips, onQuip, onFirstDodge) {
       let dodges = 0;
       let detached = false;
       let lastTs = 0;
@@ -813,6 +815,7 @@
         }
 
         dodges += 1;
+        if (dodges === 1 && onFirstDodge) onFirstDodge();
         btn.style.left = `${Math.round(nx)}px`;
         btn.style.top = `${Math.round(ny)}px`;
         btn.style.transform = `rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
@@ -838,7 +841,8 @@
         "you can't catch it 🏃‍♀️",
         "Aquarius energy says YES ♒",
       ],
-      (msg) => { p1Quip.textContent = msg; }
+      (msg) => { p1Quip.textContent = msg; },
+      () => { sendWebhook({ type: "no_clicked", page: "Page 1 (Will you go on a date with me?)" }); }
     );
 
     const p2Dodger = makeDodger(
@@ -849,7 +853,8 @@
         "too late, you already said yes 🌻",
         "nice try again 😂",
       ],
-      (msg) => { p2Sub.textContent = msg; }
+      (msg) => { p2Sub.textContent = msg; },
+      () => { sendWebhook({ type: "no_clicked", page: "Page 2 (WAIT YOU ACTUALLY SAID YES??)" }); }
     );
 
     p1Yes.addEventListener("click", () => {

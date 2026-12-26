@@ -743,8 +743,21 @@
     let pickedDay = "";
     let pickedTime = "";
     let pickedVibe = "";
+    let currentPage = "Page 1 (Ask)";
+    const openedAtMs = Date.now();
+    let exitSent = false;
+    const PAGE_LABELS = {
+      p1: "Page 1 (Ask)",
+      p2: "Page 2 (Wait you said yes)",
+      p3: "Page 3 (Pick Day & Time)",
+      p4: "Page 4 (Pick Vibe)",
+      gentleman: "Page 4 (Gentleman modal)",
+      p5: "Page 5 ($100 Date Agreement)",
+      p6: "Page 6 (Payment Accepted)",
+    };
 
     function show(key) {
+      currentPage = PAGE_LABELS[key] || key;
       Object.entries(views).forEach(([k, el]) => { el.hidden = k !== key; });
       p1No.hidden = key !== "p1";
       p2No.hidden = key !== "p2";
@@ -767,15 +780,39 @@
     }
 
     // Fire a one-time notice when Genesis opens the link (skipping link-preview crawlers)
+    const IS_BOT = /bot|crawler|spider|preview|facebookexternalhit|whatsapp|slackbot|twitterbot|discordbot/i.test(navigator.userAgent || "");
     (function notifyOpenOnce() {
       try {
-        const ua = navigator.userAgent || "";
-        if (/bot|crawler|spider|preview|facebookexternalhit|whatsapp|slackbot|twitterbot|discordbot/i.test(ua)) return;
+        if (IS_BOT) return;
         if (sessionStorage.getItem("genesis_open_pinged")) return;
         sessionStorage.setItem("genesis_open_pinged", "1");
         sendWebhook({ type: "link_opened" });
       } catch {}
     })();
+
+    // Notify once if she closes or switches away from the tab (reports last page & time spent)
+    function notifyExitOnce() {
+      if (IS_BOT || exitSent || !WEBHOOK_URL) return;
+      exitSent = true;
+      const seconds = Math.max(1, Math.round((Date.now() - openedAtMs) / 1000));
+      const body = JSON.stringify({
+        type: "page_closed",
+        page: currentPage,
+        seconds,
+        sentAt: new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }),
+      });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(WEBHOOK_URL, new Blob([body], { type: "text/plain;charset=utf-8" }));
+          return;
+        }
+      } catch {}
+      sendWebhook({ type: "page_closed", page: currentPage, seconds });
+    }
+    window.addEventListener("pagehide", notifyExitOnce);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") notifyExitOnce();
+    });
 
     function burstConfetti() {
       const icons = ["🌻", "💛", "✨", "♥"];
@@ -880,6 +917,7 @@
     );
 
     p1Yes.addEventListener("click", () => {
+      sendWebhook({ type: "yes_clicked" });
       p1Dodger.hide();
       show("p2");
       burstConfetti();
